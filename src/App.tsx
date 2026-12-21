@@ -488,11 +488,10 @@ export default function App() {
                 </strong>
                 , e distribuição oficial da marca{" "}
                 <strong className="text-white">Bra</strong>. Por trás do
-                balcão (e do WhatsApp) estão o{" "}
-                <strong className="text-white">Marcelo</strong> e o{" "}
-                <strong className="text-white">Léo</strong>, garimpando álbum
-                antigo, pacote lacrado e peça rara pra colecionador nenhum
-                botar defeito.
+                balcão (e do WhatsApp) está o{" "}
+                <strong className="text-white">Marcelo</strong>, garimpando
+                álbum antigo, pacote lacrado e peça rara pra colecionador
+                nenhum botar defeito.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 {[
