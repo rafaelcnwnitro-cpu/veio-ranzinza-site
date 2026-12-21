@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   MessageCircle,
   ShieldCheck,
@@ -31,7 +32,6 @@ type Item = {
   badgeClass: string;
   nome: string;
   era: string;
-  preco: string;
   msg: string;
 };
 
@@ -42,7 +42,6 @@ const DESTAQUES: Item[] = [
     badgeClass: "bg-red-600",
     nome: "Álbum Antigo Sem Colar",
     era: "Era de ouro • páginas virgens, nunca colado",
-    preco: "R$ 890",
     msg: "Fala, Véio Ranzinza! Vi no site o ÁBUM ANTIGO SEM COLAR e quero mais detalhes. Ainda tá disponível?",
   },
   {
@@ -51,7 +50,6 @@ const DESTAQUES: Item[] = [
     badgeClass: "bg-blue-600",
     nome: "Pacotes Raros Lacrados",
     era: "Anos 80/90 • lacre de fábrica, direto da época",
-    preco: "a partir de R$ 450",
     msg: "Fala, Véio Ranzinza! Vi no site os PACOTES LACRADOS RAROS e quero saber quais você tem aí.",
   },
   {
@@ -60,7 +58,6 @@ const DESTAQUES: Item[] = [
     badgeClass: "bg-yellow-500 text-navy-950",
     nome: "Figurinha Dourada do Fenômeno",
     era: "O camisa 9 • peça de vitrine de colecionador",
-    preco: "R$ 500",
     msg: "Fala, Véio Ranzinza! Vi no site a FIGURINHA DOURADA DO FENÔMENO e quero fechar negócio. Como fazemos?",
   },
   {
@@ -69,10 +66,53 @@ const DESTAQUES: Item[] = [
     badgeClass: "bg-purple-600",
     nome: "Avulsas Raras e Lotes",
     era: "Aquela que falta pro seu álbum pode estar aqui",
-    preco: "consulte o lote",
     msg: "Fala, Véio Ranzinza! Tô procurando figurinhas avulsas raras. Pode me passar o que chegou de lote novo?",
   },
 ];
+
+const HERO_SLIDES = [
+  "/slide-estadio.webp",
+  "/slide-album.webp",
+  "/slide-raras.webp",
+  "/item-dourada.webp",
+  "/item-colecao.webp",
+  "/item-pacotes.webp",
+];
+
+function HeroSlideshow() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const id = setInterval(
+      () => setActive((i) => (i + 1) % HERO_SLIDES.length),
+      6000
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      {HERO_SLIDES.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden={i !== active}
+          loading={i === 0 ? "eager" : "lazy"}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${
+            i === active ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+    </>
+  );
+}
 
 function SectionTitle({
   kicker,
@@ -134,12 +174,8 @@ export default function App() {
 
       {/* ===== Hero ===== */}
       <section id="topo" className="relative overflow-hidden pt-16">
-        <img
-          src="/slide-estadio.webp"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/55 to-navy-950" />
+        <HeroSlideshow />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/65 to-navy-950" />
         <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 text-center sm:pt-16">
           <img
             src="/logo-veio.jpg"
@@ -240,8 +276,8 @@ export default function App() {
                   {item.nome}
                 </h3>
                 <p className="mt-1.5 flex-1 text-sm text-slate-300">{item.era}</p>
-                <p className="font-display mt-4 text-2xl font-black text-gold-400">
-                  {item.preco}
+                <p className="mt-4 text-sm font-semibold tracking-wide text-slate-400">
+                  Preço sob consulta
                 </p>
                 <a
                   href={waLink(item.msg)}
@@ -339,11 +375,11 @@ export default function App() {
               <Trophy className="h-4 w-4" /> Rifas do Véio
             </span>
             <h2 className="font-display mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
-              Peça de R$ 450 pode sair por uma fração do preço
+              Peça rara de alto valor pode sair por uma fração do preço
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
               Nas rifas do Véio Ranzinza, itens raros de verdade entram em jogo:
-              já teve figurinha de craque decidida em rifa por R$ 450. Você
+              já teve figurinha de craque lendária decidida em rifa. Você
               escolhe seus números, acompanha tudo de perto e, se a sorte
               sorrir, leva uma peça de colecionador pagando pouquinho.
             </p>
