@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"https://veio-ranzinza.vercel.app/","source":"/sistema"},{"destination":"https://veio-ranzinza.vercel.app/:path*","source":"/sistema/:path*"}]}
