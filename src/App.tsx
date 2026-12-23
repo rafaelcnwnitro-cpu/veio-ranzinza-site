@@ -28,6 +28,7 @@ const CTA_GERAL = waLink(
 
 type Item = {
   img: string;
+  alt: string;
   badge: string;
   badgeClass: string;
   nome: string;
@@ -38,6 +39,7 @@ type Item = {
 const DESTAQUES: Item[] = [
   {
     img: "/item-album.webp",
+    alt: "Álbum de figurinhas antigo sem colar, com páginas virgens — figurinhas raras de futebol do Véio Ranzinza",
     badge: "PEÇA ÚNICA",
     badgeClass: "bg-red-600",
     nome: "Álbum Antigo Sem Colar",
@@ -46,6 +48,7 @@ const DESTAQUES: Item[] = [
   },
   {
     img: "/item-pacotes.webp",
+    alt: "Pacotes de figurinhas raros lacrados de fábrica, anos 80 e 90 — pacotinhos antigos de futebol",
     badge: "LACRADO",
     badgeClass: "bg-blue-600",
     nome: "Pacotes Raros Lacrados",
@@ -54,6 +57,7 @@ const DESTAQUES: Item[] = [
   },
   {
     img: "/item-dourada.webp",
+    alt: "Figurinha dourada rara do Fenômeno, camisa 9 — figurinha lendária de colecionador",
     badge: "LENDÁRIA",
     badgeClass: "bg-yellow-500 text-navy-950",
     nome: "Figurinha Dourada do Fenômeno",
@@ -62,6 +66,7 @@ const DESTAQUES: Item[] = [
   },
   {
     img: "/slide-raras.webp",
+    alt: "Figurinhas avulsas raras e lotes de figurinhas antigas de futebol para completar o álbum",
     badge: "TODA SEMANA",
     badgeClass: "bg-purple-600",
     nome: "Avulsas Raras e Lotes",
@@ -70,13 +75,31 @@ const DESTAQUES: Item[] = [
   },
 ];
 
-const HERO_SLIDES = [
-  "/slide-estadio.webp",
-  "/slide-album.webp",
-  "/slide-raras.webp",
-  "/item-dourada.webp",
-  "/item-colecao.webp",
-  "/item-pacotes.webp",
+const HERO_SLIDES: { src: string; alt: string }[] = [
+  {
+    src: "/slide-estadio.webp",
+    alt: "Estádio de futebol — figurinhas raras de futebol e colecionismo no Véio Ranzinza",
+  },
+  {
+    src: "/slide-album.webp",
+    alt: "Álbum de figurinhas antigo de Copa do Mundo, com figurinhas clássicas de futebol",
+  },
+  {
+    src: "/slide-raras.webp",
+    alt: "Figurinhas raras e antigas de futebol, avulsas e de colecionador",
+  },
+  {
+    src: "/item-dourada.webp",
+    alt: "Figurinha dourada rara de craque do futebol brasileiro, peça de colecionador",
+  },
+  {
+    src: "/item-colecao.webp",
+    alt: "Coleção de álbuns antigos de figurinhas de futebol, álbuns completos e sem colar",
+  },
+  {
+    src: "/item-pacotes.webp",
+    alt: "Pacotes de figurinhas lacrados de fábrica, direto dos anos 80 e 90",
+  },
 ];
 
 function HeroSlideshow() {
@@ -98,11 +121,11 @@ function HeroSlideshow() {
 
   return (
     <>
-      {HERO_SLIDES.map((src, i) => (
+      {HERO_SLIDES.map((slide, i) => (
         <img
-          key={src}
-          src={src}
-          alt=""
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
           aria-hidden={i !== active}
           loading={i === 0 ? "eager" : "lazy"}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${
@@ -261,7 +284,7 @@ export default function App() {
               <div className="relative">
                 <img
                   src={item.img}
-                  alt={item.nome}
+                  alt={item.alt}
                   className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -365,7 +388,7 @@ export default function App() {
       <section id="rifas" className="relative scroll-mt-24 overflow-hidden">
         <img
           src="/slide-raras.webp"
-          alt=""
+          alt="Figurinhas raras de futebol em rifa do Véio Ranzinza — itens raros de colecionador"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-purple-950/95 via-purple-900/85 to-navy-950/70" />
@@ -415,7 +438,7 @@ export default function App() {
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <img
             src="/item-colecao.webp"
-            alt="Coleção de álbuns antigos de figurinhas"
+            alt="Coleção de álbuns antigos de figurinhas de futebol — compramos sua coleção de figurinhas, álbuns completos e pacotes lacrados"
             className="w-full rounded-3xl object-cover shadow-2xl shadow-black/50 ring-1 ring-white/10"
             loading="lazy"
           />
@@ -561,6 +584,11 @@ export default function App() {
           <p className="flex items-center gap-1.5 text-xs text-slate-500">
             <MapPin className="h-3.5 w-3.5" />
             Enviamos para todo o Brasil • Pagamento via Pix
+          </p>
+          <p className="max-w-2xl text-xs text-slate-500">
+            Comprar e vender figurinhas raras de futebol: álbuns antigos
+            completos e sem colar, pacotes lacrados e figurinhas de Copa do
+            Mundo, com envio pra todo o Brasil.
           </p>
           <p className="text-xs text-slate-600">
             © {new Date().getFullYear()} Véio Ranzinza. Todos os direitos
