@@ -16,8 +16,6 @@ import {
   PackageCheck,
   BadgeCheck,
   MapPin,
-  X,
-  Play,
 } from "lucide-react";
 
 const WA = "5516997131993";
@@ -139,79 +137,6 @@ function HeroSlideshow() {
   );
 }
 
-const TIKTOK_LIVE = "https://vt.tiktok.com/ZS9mFKuYP5Urn-UmXfL/";
-
-function LivePopup() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const id = setTimeout(() => setOpen(true), 900);
-    return () => clearTimeout(id);
-  }, []);
-
-  if (!open) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-950/80 p-4 backdrop-blur-sm"
-      onClick={() => setOpen(false)}
-    >
-      <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-navy-900 text-center shadow-2xl ring-2 ring-red-500/70"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={() => setOpen(false)}
-          aria-label="Fechar"
-          className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
-        >
-          <X className="h-5 w-5" />
-        </button>
-        <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-700 px-6 py-3">
-          <span className="font-display inline-flex items-center gap-2 text-sm font-black tracking-[0.2em] text-white uppercase">
-            <span className="relative flex h-3 w-3">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-white" />
-            </span>
-            Ao vivo agora
-          </span>
-        </div>
-        <div className="px-6 py-7">
-          <img
-            src="/logo-veio.jpg"
-            alt="Véio Ranzinza"
-            className="mx-auto w-24 rounded-3xl border-4 border-gold-400 shadow-xl"
-          />
-          <h2 className="font-display mt-5 text-2xl leading-tight font-black text-white sm:text-3xl">
-            O Véio Ranzinza tá <span className="text-red-500">AO VIVO</span> no
-            TikTok!
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Direto do Jogo das Estrelas em Monte Alto, em prol do Hospital do
-            Câncer de Barretos. Entra na live, participa e acompanha tudo de
-            perto!
-          </p>
-          <a
-            href={TIKTOK_LIVE}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 flex items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-3.5 text-base font-bold text-white shadow-xl shadow-red-600/30 transition hover:bg-red-500"
-          >
-            <Play className="h-5 w-5" />
-            Assistir à live agora
-          </a>
-          <button
-            onClick={() => setOpen(false)}
-            className="mt-4 text-sm font-semibold text-slate-400 underline-offset-2 transition hover:text-slate-200 hover:underline"
-          >
-            Agora não, quero ver o site
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function SectionTitle({
   kicker,
   title,
@@ -237,7 +162,6 @@ function SectionTitle({
 export default function App() {
   return (
     <div className="min-h-screen bg-navy-950">
-      <LivePopup />
       {/* ===== Header fixo ===== */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-navy-950/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
